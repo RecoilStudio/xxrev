@@ -88,7 +88,8 @@ function board(ms, extra) {
     if (usd > 0) list.push({ name: mask(r), wagered: Math.round(usd * 100) / 100 });
   }
   list.sort((a, b) => b.wagered - a.wagered);
-  return { ...extra, updated: now.toISOString(), totalPlayers: list.length, players: list.slice(0, MAX) };
+    const totalWagered = Math.round(list.reduce((sum, p) => sum + p.wagered, 0) * 100) / 100;
+  return { ...extra, updated: now.toISOString(), totalPlayers: list.length, totalWagered, players: list.slice(0, MAX) };
 }
 
 async function save(path, obj) {
