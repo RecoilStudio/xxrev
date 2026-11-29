@@ -147,11 +147,12 @@
   .sub { margin: 0 0 26px; color: var(--muted); }
 
   /* leaderboard */
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-bottom: 26px; }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; }
   .stat small { display: block; color: var(--muted); font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
   .stat strong { font: 700 clamp(22px, 4vw, 30px)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
   .stat strong.green { color: var(--accent); }
+  #totalStat { grid-column: 1 / -1; text-align: center; }
   .sample-flag { display: inline-block; margin-bottom: 16px; padding: 6px 10px; border-radius: 6px; background: rgba(255,200,60,.1); border: 1px solid rgba(255,200,60,.4); color: #ffd36a; font: 600 12px/1.3 var(--font-mono); letter-spacing: .04em; }
 
   .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 26px; }
@@ -448,6 +449,7 @@
         <div class="stat"><small>Prize pool</small><strong class="green" id="poolVal"></strong></div>
         <div class="stat"><small>Ends in</small><strong id="countdown">--</strong></div>
         <div class="stat"><small>Players competing</small><strong id="playerCount"></strong></div>
+        <div class="stat" id="totalStat" hidden><small>Total wagered</small><strong class="green" id="totalWagered"></strong></div>
       </div>
       <div class="podium" id="podium"></div>
       <div class="table-wrap">
@@ -605,7 +607,7 @@ $("#promoLink").href = CONFIG.gamdomUrl;
 $("#yr").textContent = new Date().getFullYear();
 
 /* Leaderboard. Live numbers come from leaderboard.json, which a GitHub Action refreshes from the Gamdom API. */
-let players = [], playerTotal = 0, periodEnd = new Date(CONFIG.periodEnd);
+let players = [], playerTotal = 0, wagerTotal = 0, periodEnd = new Date(CONFIG.periodEnd);
 const prize = i => CONFIG.prizes[i] || 0;
 const prizeTxt = i => prize(i) ? fmt(prize(i)) : "\u2013";   // a dash for ranks that win nothing
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -662,6 +664,11 @@ async function loadLive() {
     }
     $("#sampleFlag").innerHTML = "";
     renderBoard(list, d.totalPlayers);
+    // Total across every player (not just the paid places). The card stays hidden until the file includes it.
+    const hasTotal = Number.isFinite(d.totalWagered);
+    wagerTotal = hasTotal ? d.totalWagered : 0;
+    $("#totalStat").hidden = !hasTotal;
+    $("#totalWagered").textContent = fmt(wagerTotal);
   } catch (e) {
     // No live file yet (or opened locally): show the sample rows so the layout is visible.
     if (CONFIG.isSample) $("#sampleFlag").innerHTML = '<div class="sample-flag">Sample data shown. Replace the players in CONFIG with real tracked results.</div>';
@@ -784,6 +791,7 @@ window.onShow = function (id) {
   if (id === "leaderboard") {
     countUp($("#poolVal"), poolTotal, fmt);
     countUp($("#playerCount"), playerTotal, n => String(Math.round(n)));
+    countUp($("#totalWagered"), wagerTotal, fmt);
   }
 };
 window.onShow(routeId());
