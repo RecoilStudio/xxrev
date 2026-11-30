@@ -1,10 +1,10 @@
 {
- "start": "2026-11-01",
+ "start": "2026-10-23",
  "end": "2026-11-30",
  "month": "2026-11",
- "updated": "2026-11-30T20:03:36.772Z",
- "totalPlayers": 22,
- "totalWagered": 280565.47,
+ "updated": "2026-11-30T20:11:56.860Z",
+ "totalPlayers": 29,
+ "totalWagered": 324554.26,
  "players": [
   {
    "name": "Hidden user",
@@ -12,31 +12,31 @@
   },
   {
    "name": "Re***zzz",
-   "wagered": 63113.44
+   "wagered": 66675.45
+  },
+  {
+   "name": "Nd***747",
+   "wagered": 42548.36
   },
   {
    "name": "Hidden user",
    "wagered": 20419.59
   },
   {
-   "name": "Nd***747",
-   "wagered": 11758.27
+   "name": "xx***",
+   "wagered": 12674.82
   },
   {
    "name": "Hidden user",
    "wagered": 11291.12
   },
   {
-   "name": "xx***",
-   "wagered": 9016.44
+   "name": "Dt***",
+   "wagered": 7924.65
   },
   {
    "name": "Ja***rne",
-   "wagered": 5009.51
-  },
-  {
-   "name": "Dt***",
-   "wagered": 4923.24
+   "wagered": 6260.39
   },
   {
    "name": "Fe***y44",
@@ -44,55 +44,67 @@
   },
   {
    "name": "Co***art",
-   "wagered": 1132.97
+   "wagered": 1247.69
   },
   {
    "name": "ze***rev",
    "wagered": 732.67
   },
   {
-   "name": "No***Rev",
-   "wagered": 265.09
+   "name": "Ma***Dog",
+   "wagered": 601.85
   },
   {
-   "name": "Ma***Dog",
-   "wagered": 250.54
+   "name": "Mr***ton",
+   "wagered": 474.3
+  },
+  {
+   "name": "Ky***g55",
+   "wagered": 470.77
+  },
+  {
+   "name": "No***Rev",
+   "wagered": 265.09
   },
   {
    "name": "si***rev",
    "wagered": 235.57
   },
   {
+   "name": "sa***",
+   "wagered": 117.3
+  },
+  {
+   "name": "Jh***ger",
+   "wagered": 105.2
+  },
+  {
    "name": "Re***",
    "wagered": 99.24
+  },
+  {
+   "name": "8t***s3_",
+   "wagered": 55.98
+  },
+  {
+   "name": "Xx***",
+   "wagered": 39.28
   },
   {
    "name": "XX***DDY",
    "wagered": 20.5
   },
   {
-   "name": "Xx***",
-   "wagered": 14.87
-  },
-  {
    "name": "Da***045",
    "wagered": 12.69
   },
   {
-   "name": "Ky***g55",
-   "wagered": 12.62
-  },
-  {
    "name": "if***",
-   "wagered": 11.03
+   "wagered": 11.93
   },
   {
    "name": "Do***",
    "wagered": 9
-  },
-  {
-   "name": "sa***",
-   "wagered": 0.23
   }
  ]
 }
