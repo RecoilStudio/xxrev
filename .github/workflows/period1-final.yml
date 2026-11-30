@@ -1,0 +1,64 @@
+name: Period 1 final standings
+
+on:
+  workflow_dispatch:          # manual only, so the result stays frozen until you run it again
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch 23 Oct to 30 Nov
+        env:
+          GAMDOM_API_KEY: ${{ secrets.GAMDOM_API_KEY }}
+          LB_START: "2026-10-23"
+          LB_END: "2026-11-30"
+          LB_AFTER: "2026-10-22"
+          LB_DIR: period1
+        run: node scripts/fetch-leaderboard.mjs
+
+      - name: Fetch again without the date filter (comparison only, not saved)
+        env:
+          GAMDOM_API_KEY: ${{ secrets.GAMDOM_API_KEY }}
+          LB_START: "2026-10-23"
+          LB_END: "2026-11-30"
+          LB_DIR: ${{ runner.temp }}/unfiltered
+        run: node scripts/fetch-leaderboard.mjs
+
+      - name: Show results
+        env:
+          UNFILTERED: ${{ runner.temp }}/unfiltered/leaderboard.json
+        run: |
+          node -e '
+          const read = p => JSON.parse(require("fs").readFileSync(p, "utf8"));
+          const a = read("period1/leaderboard.json"), b = read(process.env.UNFILTERED);
+          console.log("With date filter:    total", a.totalWagered, "players", a.totalPlayers);
+          console.log("Without date filter: total", b.totalWagered, "players", b.totalPlayers);
+          if (a.totalWagered === b.totalWagered) console.log("::warning::Totals match. The date filter may not be working. Check before paying.");
+          console.table(a.players.slice(0, 10));
+          '
+
+      - name: Commit the final standings
+        run: |
+          git add -- period1
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git config user.name "leaderboard-bot"
+            git config user.email "leaderboard-bot@users.noreply.github.com"
+            git commit -m "Period 1 final standings"
+            git push || (git pull --rebase && git push)
+          fi
