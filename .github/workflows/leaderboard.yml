@@ -26,16 +26,16 @@ jobs:
       - name: Fetch leaderboard from Gamdom
         env:
           GAMDOM_API_KEY: ${{ secrets.GAMDOM_API_KEY }}
-          LB_START: "2026-10-23"   # first day counted (UTC). Delete both lines to follow each calendar month automatically
-          LB_END: "2026-11-30"     # last day counted (UTC)
         run: node scripts/fetch-leaderboard.mjs
 
       - name: Commit if the numbers changed
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          OUT=.
+          if [ -f public/index.html ]; then OUT=public; fi
+          if [ -n "$(git status --porcelain -- "$OUT/leaderboard.json" "$OUT/snapshots")" ]; then
             git config user.name "leaderboard-bot"
             git config user.email "leaderboard-bot@users.noreply.github.com"
-            git add -A
+            git add -- "$OUT/leaderboard.json" "$OUT/snapshots"
             git commit -m "Update leaderboard"
             git push || (git pull --rebase && git push)
           else
