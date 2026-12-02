@@ -1,110 +1,50 @@
 {
- "start": "2026-10-23",
- "end": "2026-11-30",
- "month": "2026-11",
- "updated": "2026-12-01T05:10:12.700Z",
- "totalPlayers": 29,
- "totalWagered": 324554.44,
+ "start": "2026-12-01",
+ "end": "2026-12-31",
+ "month": "2026-12",
+ "updated": "2026-12-02T17:46:35.713Z",
+ "totalPlayers": 10,
+ "totalWagered": 32461.22,
  "players": [
   {
    "name": "Hidden user",
-   "wagered": 150305.06
-  },
-  {
-   "name": "Re***zzz",
-   "wagered": 66675.45
-  },
-  {
-   "name": "Nd***747",
-   "wagered": 42548.36
+   "wagered": 14168.71
   },
   {
    "name": "Hidden user",
-   "wagered": 20419.59
-  },
-  {
-   "name": "xx***",
-   "wagered": 12674.82
-  },
-  {
-   "name": "Hidden user",
-   "wagered": 11291.12
+   "wagered": 7076.76
   },
   {
    "name": "Dt***",
-   "wagered": 7924.83
+   "wagered": 6525.77
+  },
+  {
+   "name": "Re***zzz",
+   "wagered": 3584.62
+  },
+  {
+   "name": "Nd***747",
+   "wagered": 610.59
+  },
+  {
+   "name": "xx***",
+   "wagered": 253.49
   },
   {
    "name": "Ja***rne",
-   "wagered": 6260.39
-  },
-  {
-   "name": "Fe***y44",
-   "wagered": 1931.78
+   "wagered": 167.53
   },
   {
    "name": "Co***art",
-   "wagered": 1247.69
+   "wagered": 61.64
   },
   {
-   "name": "ze***rev",
-   "wagered": 732.67
+   "name": "Hidden user",
+   "wagered": 11.71
   },
   {
    "name": "Ma***Dog",
-   "wagered": 601.85
-  },
-  {
-   "name": "Mr***ton",
-   "wagered": 474.3
-  },
-  {
-   "name": "Ky***g55",
-   "wagered": 470.77
-  },
-  {
-   "name": "No***Rev",
-   "wagered": 265.09
-  },
-  {
-   "name": "si***rev",
-   "wagered": 235.57
-  },
-  {
-   "name": "sa***",
-   "wagered": 117.3
-  },
-  {
-   "name": "Jh***ger",
-   "wagered": 105.2
-  },
-  {
-   "name": "Re***",
-   "wagered": 99.24
-  },
-  {
-   "name": "8t***s3_",
-   "wagered": 55.98
-  },
-  {
-   "name": "Xx***",
-   "wagered": 39.28
-  },
-  {
-   "name": "XX***DDY",
-   "wagered": 20.5
-  },
-  {
-   "name": "Da***045",
-   "wagered": 12.69
-  },
-  {
-   "name": "if***",
-   "wagered": 11.93
-  },
-  {
-   "name": "Do***",
-   "wagered": 9
+   "wagered": 0.4
   }
  ]
 }
