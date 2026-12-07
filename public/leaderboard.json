@@ -2,9 +2,9 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "month": "2026-12",
- "updated": "2026-12-07T04:23:23.219Z",
+ "updated": "2026-12-07T15:54:13.386Z",
  "totalPlayers": 12,
- "totalWagered": 417434,
+ "totalWagered": 417555.9,
  "players": [
   {
    "name": "Hidden user",
@@ -20,7 +20,7 @@
   },
   {
    "name": "Re***zzz",
-   "wagered": 4429.24
+   "wagered": 4551.14
   },
   {
    "name": "Ja***rne",
