@@ -2,9 +2,9 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "month": "2026-12",
- "updated": "2026-12-18T02:32:41.370Z",
- "totalPlayers": 16,
- "totalWagered": 1853413.42,
+ "updated": "2026-12-18T08:45:45.437Z",
+ "totalPlayers": 17,
+ "totalWagered": 1863839.15,
  "players": [
   {
    "name": "Hidden user",
@@ -12,15 +12,15 @@
   },
   {
    "name": "Hidden user",
-   "wagered": 90468.92
+   "wagered": 100107.35
   },
   {
    "name": "Re***zzz",
-   "wagered": 22500.62
+   "wagered": 22569.97
   },
   {
    "name": "Dt***",
-   "wagered": 11053.67
+   "wagered": 11552.2
   },
   {
    "name": "Ja***rne",
@@ -41,6 +41,10 @@
   {
    "name": "Re***sMe",
    "wagered": 249.92
+  },
+  {
+   "name": "SO***ED1",
+   "wagered": 219.42
   },
   {
    "name": "Co***art",
