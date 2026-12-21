@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* Layout: sticky top bar with three tabs, one-line hero, then the active tab's panel. Podium + table on Leaderboard, link cards on Links, accordion on FAQ. */
+  /* Layout: sticky top bar, hero, then the active tab. Leaderboard is a champion card, two runners-up and ranked rows. */
   :root {
     --bg: #060f09;
     --surface: #0c1b12;
@@ -152,32 +152,31 @@
   .stat small { display: block; color: var(--muted); font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
   .stat strong { font: 700 clamp(22px, 4vw, 30px)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
   .stat strong.green { color: var(--accent); }
-  #totalStat { grid-column: 1 / -1; text-align: center; }
+  .stat.total { text-align: center; padding: 24px 16px; margin-bottom: 12px; border-color: var(--accent-deep); background: linear-gradient(180deg, rgba(47,224,116,.16), var(--surface)); }
+  .stat.total strong { font-size: clamp(34px, 9vw, 64px); }
   .sample-flag { display: inline-block; margin-bottom: 16px; padding: 6px 10px; border-radius: 6px; background: rgba(255,200,60,.1); border: 1px solid rgba(255,200,60,.4); color: #ffd36a; font: 600 12px/1.3 var(--font-mono); letter-spacing: .04em; }
 
-  .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 26px; }
-  .pod { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; text-align: center; min-width: 0; position: relative; overflow: hidden; }
-  .pod .rk { font: 900 64px/1 var(--font-display); color: var(--muted); }
-  .pod .nm { font-weight: 600; font-size: 19px; overflow-wrap: anywhere; margin: 4px 0 10px; }
-  .pod .wg { font: 500 13px var(--font-mono); color: var(--muted); }
-  .pod .wg b { display: block; font-size: 17px; color: var(--text); font-variant-numeric: tabular-nums; }
-  .pod .pz { margin-top: 14px; display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font: 700 17px var(--font-mono); font-variant-numeric: tabular-nums; }
-  .pod.p1 { order: 2; padding-block: 34px; border-color: var(--accent); background: linear-gradient(180deg, rgba(47,224,116,.16), var(--surface) 70%); box-shadow: 0 0 60px rgba(47,224,116,.14); }
-  .pod.p1 .rk { color: var(--accent); font-size: 96px; }
-  .pod.p1 .pz { background: var(--accent); color: var(--accent-ink); }
-  .pod.p2 { order: 1; }
-  .pod.p3 { order: 3; }
+  .podium { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .pod { --c: #cfe0ea; min-width: 0; position: relative; overflow: hidden; border-radius: 20px; padding: 20px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 18%, var(--surface)), var(--surface) 62%); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); display: grid; gap: 10px; align-content: start; }
+  .pod.p1 { --c: #ffcf4a; grid-column: 1 / -1; padding: 30px 28px; box-shadow: 0 18px 60px rgba(255,207,74,.14); }
+  .pod.p3 { --c: #e59a5b; }
+  .pod .rk { position: absolute; right: 12px; top: -6px; font: 800 clamp(80px, 16vw, 150px)/1 var(--font-display); color: var(--c); opacity: .14; }
+  .pod .tag { font: 700 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .pod .nm { font: 800 clamp(20px, 4vw, 30px)/1.1 var(--font-display); overflow-wrap: anywhere; }
+  .pod .wg { font: 700 clamp(19px, 4.6vw, 30px) var(--font-mono); font-variant-numeric: tabular-nums; }
+  .pod.p1 .nm { font-size: clamp(30px, 7vw, 52px); }
+  .pod.p1 .wg { font-size: clamp(30px, 7vw, 52px); color: var(--c); }
+  .pod .wg small { display: block; font: 500 12px var(--font-body); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .pod .pz { justify-self: start; padding: 7px 14px; border-radius: 999px; background: var(--c); color: var(--accent-ink); font: 700 15px var(--font-mono); }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-  table { width: 100%; border-collapse: collapse; min-width: 480px; }
-  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
-  th { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
-  tr:last-child td { border-bottom: 0; }
-  td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-  td.rank { font: 800 22px var(--font-display); color: var(--muted); width: 64px; }
-  td.prize { color: var(--accent); font-weight: 700; }
-  td.prize:empty, td.prize.none { color: var(--muted); font-weight: 500; }
-  tbody tr:hover { background: rgba(47,224,116,.05); }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; transition: border-color .2s, transform .2s; }
+  .row:hover { border-color: var(--accent); transform: translateX(4px); }
+  .row .rank { font: 800 24px var(--font-display); color: var(--muted); text-align: center; }
+  .row .who { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .row .amt { font: 700 16px var(--font-mono); font-variant-numeric: tabular-nums; }
+  .row .prize { min-width: 62px; text-align: center; padding: 6px 8px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font: 700 14px var(--font-mono); }
+  .rows .empty { padding: 28px; text-align: center; color: var(--muted); }
 
   /* links */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -217,12 +216,13 @@
     nav { margin-left: 0; width: 100%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding-bottom: 2px; }
     nav::-webkit-scrollbar { display: none; }
     .tab { flex: none; text-align: center; padding-inline: 16px; white-space: nowrap; scroll-snap-align: center; }
-    .car-track { scroll-padding-left: 2px; }
     .bar .gdm-logo { margin-left: auto; }
-    .podium { grid-template-columns: 1fr; }
-    .pod.p1 { order: 1; } .pod.p2 { order: 2; } .pod.p3 { order: 3; }
-    .pod .rk { font-size: 52px; } .pod.p1 .rk { font-size: 72px; }
-    th, td { padding: 12px 12px; }
+    .pod:not(.p1) { padding: 16px 14px; }
+    .row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px; }
+    .row .rank { grid-row: span 2; }
+    .row .who { grid-column: 2; }
+    .row .amt { grid-column: 2; grid-row: 2; }
+    .row .prize { grid-column: 3; grid-row: 1 / span 2; }
   }
   /* in-between widths: the tabs get their own row and scroll if needed */
   @media (min-width: 721px) and (max-width: 1039px) {
@@ -235,7 +235,6 @@
   /* ===== motion + effects layer ===== */
   @keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: none; } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes tk { to { transform: translateX(-50%); } }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47,224,116,.65); } 80%, 100% { box-shadow: 0 0 0 11px rgba(47,224,116,0); } }
   @keyframes shimmer { to { background-position: -220% 0; } }
   @keyframes drift1 { from { transform: translate3d(-8vw, -6vh, 0) scale(1); } to { transform: translate3d(10vw, 14vh, 0) scale(1.25); } }
@@ -266,19 +265,6 @@
   }
   .cursor-glow.on { opacity: 1; }
   @media (hover: none) { .cursor-glow { display: none; } }
-
-  /* scrolling banner */
-  .ticker {
-    overflow: hidden; background: var(--accent); color: var(--accent-ink);
-    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  }
-  .tk-track { display: flex; width: max-content; animation: tk 34s linear infinite; }
-  .ticker:hover .tk-track { animation-play-state: paused; }
-  .tk-group { display: flex; flex: none; align-items: center; }
-  .tk-item { font: 700 15px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; padding: 9px 0; white-space: nowrap; }
-  .tk-sep { margin-inline: 22px; font-size: 11px; opacity: .55; }
 
   /* hero entrance + shimmer */
   .hero > * { animation: rise .85s cubic-bezier(.2,.7,.2,1) backwards; }
@@ -315,62 +301,7 @@
   }
   .card:hover::after, .stat:hover::after, .pod:hover::after, details:hover::after { opacity: 1; }
   .stat:hover, .pod:hover { border-color: var(--accent-deep); }
-  .pod.p1::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: pulse 3s ease-in-out infinite; }
-  tbody tr { transition: background .15s, box-shadow .15s; }
-  tbody tr:hover { box-shadow: inset 3px 0 0 var(--accent); }
 
-
-  /* tweet carousels */
-  .car { position: relative; }
-  .car-track {
-    display: flex; gap: 14px; align-items: flex-start; overflow-x: auto; padding: 4px 2px 18px;
-    scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
-  }
-  .car-track::-webkit-scrollbar { display: none; }
-  .car-track:focus-visible { outline-offset: 2px; }
-  .slide {
-    flex: 0 0 min(400px, 88%); min-width: 0; scroll-snap-align: start; position: relative; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
-    transition: border-color .25s, box-shadow .25s, opacity .35s, transform .35s;
-  }
-  .slide:hover { border-color: var(--accent-deep); box-shadow: 0 10px 40px rgba(47,224,116,.1); }
-  .slide .tw-holder { min-height: 0; display: flex; justify-content: center; }
-  .slide .tw-holder > * { margin: 0 !important; max-width: 100% !important; }
-  .slide .ph {
-    min-height: 280px; display: grid; place-content: center; gap: 10px; text-align: center; border-radius: 12px; padding: 20px;
-    color: var(--muted); font: 600 12px/1.5 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
-    background: linear-gradient(100deg, transparent 30%, rgba(47,224,116,.07) 50%, transparent 70%) 0 0 / 250% 100%, var(--surface-2);
-    animation: shimmer 2.4s linear infinite;
-  }
-  .slide.loaded .ph { display: none; }
-  .slide.failed .ph { animation: none; background: var(--surface-2); }
-  .slide .ph .x { font: 800 34px/1 var(--font-display); color: var(--text); letter-spacing: 0; }
-  .slide .view {
-    display: block; margin-top: 12px; text-align: center; text-decoration: none; color: var(--accent);
-    font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 8px;
-    border-radius: 999px; transition: background .2s, color .2s;
-  }
-  .slide .view:hover { background: var(--accent); color: var(--accent-ink); }
-  .car-bar { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
-  .car-btn {
-    flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
-    background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
-    font: 700 18px/1 var(--font-body); transition: transform .2s cubic-bezier(.2,.8,.3,1.3), background .2s, color .2s, box-shadow .2s, opacity .2s;
-  }
-  .car-btn:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); transform: scale(1.1); box-shadow: 0 8px 24px rgba(47,224,116,.38); }
-  .car-btn:active:not(:disabled) { transform: scale(.92); }
-  .car-btn:disabled { opacity: .3; cursor: default; }
-  .car-dots { flex: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; }
-  .car-dot { position: relative; width: 22px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .car-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 99px; transform: translate(-50%, -50%); background: var(--line); transition: width .3s cubic-bezier(.2,.8,.3,1.3), background .25s, box-shadow .25s; }
-  .car-dot:hover::before { background: var(--accent-deep); }
-  .car-dot[aria-current="true"]::before { width: 22px; background: var(--accent); box-shadow: 0 0 14px rgba(47,224,116,.55); }
-  .car-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 15px; }
-  .car-foot .btn { padding: 14px 22px; }
-  @media (max-width: 720px) { .car-btn { width: 44px; height: 44px; } .slide { flex-basis: 88%; } }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -417,16 +348,12 @@
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
 <header class="bar">
-  <div class="ticker" role="marquee" aria-label="Announcements"><div class="tk-track" id="tickerTrack"></div></div>
   <div class="wrap">
     <a class="brand" href="#leaderboard" aria-label="XXREV home">XX<span>REV</span></a>
     <span class="gdm-logo" data-gdm-logo></span>
     <nav role="tablist" aria-label="Site sections">
       <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
       <a class="tab" role="tab" href="#leaderboard" data-tab="leaderboard">Leaderboard</a>
-      <a class="tab" role="tab" href="#book" data-tab="book">Book It With Rev</a>
-      <a class="tab" role="tab" href="#vlogs" data-tab="vlogs">Revs Minivlogs</a>
-      <a class="tab" role="tab" href="#challenge" data-tab="challenge">$10K Challenge</a>
       <a class="tab" role="tab" href="#links" data-tab="links">Links</a>
       <a class="tab" role="tab" href="#faq" data-tab="faq">FAQ</a>
     </nav>
@@ -452,19 +379,14 @@
       <h2 id="h-lb">Monthly Leaderboard</h2>
       <p class="sub" id="lbPeriod"></p>
       <div id="sampleFlag"></div>
+      <div class="stat total" id="totalStat" hidden><small>Total wagered this month</small><strong class="green" id="totalWagered"></strong></div>
       <div class="stats">
         <div class="stat"><small>Prize pool</small><strong class="green" id="poolVal"></strong></div>
         <div class="stat"><small>Ends in</small><strong id="countdown">--</strong></div>
         <div class="stat"><small>Players competing</small><strong id="playerCount"></strong></div>
-        <div class="stat" id="totalStat" hidden><small>Total wagered</small><strong class="green" id="totalWagered"></strong></div>
       </div>
       <div class="podium" id="podium"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Rank</th><th>Player</th><th class="num">Wagered</th><th class="num">Prize</th></tr></thead>
-          <tbody id="lbBody"></tbody>
-        </table>
-      </div>
+      <ol class="rows" id="lbBody" start="4"></ol>
     </section>
 
     <!-- LINKS -->
@@ -472,27 +394,6 @@
       <h2 id="h-links">Links</h2>
       <p class="sub">Everything official in one place.</p>
       <div class="cards" id="linkCards"></div>
-    </section>
-
-    <!-- BOOK IT WITH REV -->
-    <section id="book" aria-labelledby="h-book" hidden>
-      <h2 id="h-book">Book It With Rev</h2>
-      <p class="sub">Rev will ONLY post LOCKS, to see more posts from Rev check out <a href="https://x.com/XXTHEREV" target="_blank" rel="noopener" style="color:var(--accent)">@XXTHEREV</a> on X.</p>
-      <div class="car" id="car-book"></div>
-    </section>
-
-    <!-- REVS MINIVLOGS -->
-    <section id="vlogs" aria-labelledby="h-vlogs" hidden>
-      <h2 id="h-vlogs">Revs Minivlogs</h2>
-      <p class="sub">Clips and minivlogs from @XXTHEREV. Swipe or use the arrows.</p>
-      <div class="car" id="car-vlogs"></div>
-    </section>
-
-    <!-- $10K CHALLENGE -->
-    <section id="challenge" aria-labelledby="h-challenge" hidden>
-      <h2 id="h-challenge">$10K Challenge</h2>
-      <p class="sub">Follow the $10K Challenge from @XXTHEREV, newest post first. Swipe or use the arrows.</p>
-      <div class="car" id="car-challenge"></div>
     </section>
 
     <!-- FAQ -->
@@ -521,81 +422,15 @@ const CONFIG = {
   gamdomUrl: "https://gamdom.com/r/xxrev",                 // replace with your affiliate sign-up link
   watchUrl: "https://kick.com/xxrev",                   // replace with your stream URL
   currency: "$",
-  ticker: ["Live on Kick", "Giveaways in Discord", "Monthly wager leaderboard"], // scrolling banner text. The code and prize pool are added automatically
     periodEnd: "2027-01-01T00:00:00Z",               // moment the leaderboard closes. This is the very end of Dec 31 in UTC
   periodNote: "Live now. Ends December 31 (UTC).", // text shown under the Leaderboard heading
   prizes: [250, 175, 150, 125, 50, 50, 50, 50, 50, 50], // one prize per rank, top to bottom (1st to 10th). Ranks past the list earn no prize
-  // Sample rows, only shown if leaderboard.json can't be loaded (for example before the first Action run).
-  isSample: true,
-  players: [
-    { name: "No***ire",  wagered: 184220 },
-    { name: "Sp***Dad",  wagered: 151905 },
-    { name: "Ve***ura",  wagered: 129480 },
-    { name: "Ho***Rod",  wagered: 98312 },
-    { name: "Ma***777",  wagered: 76044 },
-    { name: "Tw***ter",  wagered: 61870 },
-    { name: "Gr***Fox",  wagered: 48655 },
-    { name: "Ba***ngo",  wagered: 39021 },
-    { name: "Cl***ver",  wagered: 27388 },
-    { name: "No***ire",  wagered: 184220 },
-    { name: "Sp***Dad",  wagered: 151905 },
-    { name: "Ve***ura",  wagered: 129480 },
-    { name: "Ho***Rod",  wagered: 98312 },
-    { name: "Ma***777",  wagered: 76044 },
-    { name: "Tw***ter",  wagered: 61870 },
-    { name: "Gr***Fox",  wagered: 48655 },
-    { name: "Ba***ngo",  wagered: 39021 },
-    { name: "Cl***ver",  wagered: 27388 },
-    { name: "No***ire",  wagered: 184220 },
-    { name: "Sp***Dad",  wagered: 151905 },
-    { name: "Ve***ura",  wagered: 129480 },
-    { name: "Ho***Rod",  wagered: 98312 },
-    { name: "Ma***777",  wagered: 76044 },
-    { name: "Tw***ter",  wagered: 61870 },
-    { name: "Gr***Fox",  wagered: 48655 },
-    { name: "Ba***ngo",  wagered: 39021 },
-    { name: "Cl***ver",  wagered: 27388 },
-    { name: "Cl***ver",  wagered: 27388 },
-    { name: "Cl***ver",  wagered: 27388 },
-    { name: "Ra***mer",  wagered: 18940 }
-  ],
+  // Last saved standings (2026-12-20), only shown if leaderboard.json can't be loaded.
+  saved: {"totalPlayers":18,"totalWagered":1877630.29,"players":[{"name":"Hidden user","wagered":1723239.11},{"name":"Hidden user","wagered":111459.24},{"name":"Re***zzz","wagered":24523.2},{"name":"Dt***","wagered":11904.11},{"name":"Ja***rne","wagered":3016.37},{"name":"xx***","wagered":1494.1},{"name":"Nd***747","wagered":610.79},{"name":"Ma***Dog","wagered":310.94},{"name":"Re***sMe","wagered":249.92},{"name":"SO***ED1","wagered":219.42},{"name":"Co***art","wagered":214.09},{"name":"di***rev","wagered":139.33},{"name":"dh***l43","wagered":133.49},{"name":"xx***ove","wagered":68.5},{"name":"Da***045","wagered":19.91},{"name":"XX***DDY","wagered":15.4},{"name":"Hidden user","wagered":11.71},{"name":"Fe***y44","wagered":0.66}]},
   links: [
     { title: "Live stream", text: "Catch XXREV live on stream.", url: "https://kick.com/xxrev", cta: "Watch now" },
     { title: "X / Twitter", text: "Stream alerts and giveaway announcements.", url: "https://x.com/XXTHEREV", cta: "Follow" },
     { title: "Discord", text: "Join the community, chat and enter giveaways.", url: "https://discord.gg/2AESzq8A4", cta: "Join server" },
-  ],
-  xHandle: "XXTHEREV",
-  // X post IDs, in the order they appear (newest first). Kept as text because the numbers are too big for JavaScript to store exactly.
-  // Paste more IDs (the long number at the end of a post's link) to add posts; delete one to remove it.
-  bookTweets: [
-    "2127256983724228693", "2127151429928497587", "2126940949389721748", "2126369818693767232",
-    "2126008462392136010", "2125815812380623339", "2122427343818146211", "2122184671077204292",
-    "2122154517986685074", "2122118883700326472", "2122104323366674558", "2121987011904987248",
-    "2121466883895619805", "2121465791539294218", "2121311387691692174", "2121309667426963508",
-    "2120963798831886385", "2120962472978837741", "2120742761053790411", "2119826702339576280",
-    "2119609530694652306", "2119594712445370784", "2119589097249386522", "2119539019440902279",
-    "2119529590733316300", "2119313733042553137", "2119289033562235193", "2119280507766882684",
-    "2119275318787572168", "2119251916660015128", "2119173191209988387", "2119136435324490133",
-    "2119080902739529917", "2118906533681463515", "2118883002596102185", "2118861847327633835",
-    "2118836682455671018", "2118530670914113831", "2118408337662583028", "2118002572569002394",
-    "2117861943381774692", "2117762206708154514", "2117401861020074107", "2117051016411767295",
-    "2116674437898801171", "2116564566956253626"
-  ],
-  vlogTweets: [
-    "2127287272810971202", "2126909058116657591", "2126406112891302087", "2125646969385390301",
-    "2122815810582532473", "2122576763062776054", "2122351111457939876", "2122094306353689052",
-    "2122041780275458415", "2121833412784697816", "2121775570623291649", "2121328578541346987",
-    "2121092513197105256", "2120925373089325413", "2120570269509279850", "2119853050181611836",
-    "2119444196574785707", "2119096056768049487", "2118928773316006378", "2118836530852897259",
-    "2118739034230972815", "2118511980537655410", "2118349228619517954", "2118098888741826897",
-    "2117987618680111407", "2117815955472736740", "2117761060681752805", "2117681528700391922",
-    "2117414235000999945", "2117200977782767935"
-  ],
-  challengeTweets: [
-    "2127487508422565942", "2127482674097033609", "2127466372901011469", "2127187061660930457",
-    "2127146067942850635", "2127117639374008640", "2127106158448300165", "2127101210763334061",
-    "2126866110628897090", "2126821762356887700", "2126805578051997891", "2126726105034018946",
-    "2126474603405185137", "2126454568297120130", "2126450202890605008", "2126437065256841277"
   ],
   faq: [
     ["How do I join the leaderboard?", "Create a new Gamdom account through the Join on Gamdom button and enter the code above when you register. Your wagers are tracked from then on."],
@@ -642,14 +477,15 @@ function renderBoard(list, total) {
   $("#playerCount").textContent = playerTotal;
   $("#podium").innerHTML = shown.slice(0, 3).map((p, i) => `
   <div class="pod p${i + 1}">
-    <div class="rk">${i + 1}</div>
+    <div class="rk" aria-hidden="true">${i + 1}</div>
+    <div class="tag">${["Current leader", "2nd place", "3rd place"][i]}</div>
     <div class="nm">${esc(p.name)}</div>
-    <div class="wg">Wagered<b>${fmt(p.wagered)}</b></div>
+    <div class="wg"><small>Wagered</small>${fmt(p.wagered)}</div>
     <div class="pz">${prizeTxt(i)}</div>
   </div>`).join("");
   $("#lbBody").innerHTML = shown.length ? shown.slice(3).map((p, i) => `
-  <tr><td class="rank">${i + 4}</td><td>${esc(p.name)}</td><td class="num">${fmt(p.wagered)}</td><td class="num prize">${prizeTxt(i + 3)}</td></tr>`).join("")
-    : '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px">No wagers recorded yet this month. Be the first on the board.</td></tr>';
+  <li class="row"><span class="rank">${i + 4}</span><span class="who">${esc(p.name)}</span><span class="amt">${fmt(p.wagered)}</span><span class="prize">${prizeTxt(i + 3)}</span></li>`).join("")
+    : '<li class="empty">No wagers recorded yet this month. Be the first on the board.</li>';
 }
 
 function tick() {
@@ -691,9 +527,12 @@ async function loadLive() {
     $("#totalStat").hidden = !hasTotal;
     $("#totalWagered").textContent = fmt(wagerTotal);
   } catch (e) {
-    // No live file yet (or opened locally): show the sample rows so the layout is visible.
-    if (CONFIG.isSample) $("#sampleFlag").innerHTML = '<div class="sample-flag">Sample data shown. Replace the players in CONFIG with real tracked results.</div>';
-    renderBoard(CONFIG.players);
+    // Live file unavailable (for example the page was opened on its own): show the last saved standings and say so.
+    $("#sampleFlag").innerHTML = '<div class="sample-flag">Live data unavailable. Showing standings saved 2026-12-20.</div>';
+    renderBoard(CONFIG.saved.players, CONFIG.saved.totalPlayers);
+    wagerTotal = CONFIG.saved.totalWagered;
+    $("#totalStat").hidden = false;
+    $("#totalWagered").textContent = fmt(wagerTotal);
   }
   const sec = $("#leaderboard");
   if (sec && !sec.hidden) window.onShow("leaderboard");
@@ -720,8 +559,8 @@ document.querySelectorAll("[data-gdm-logo2]").forEach(el => {
 $("#faqList").innerHTML = CONFIG.faq.map(([q, a], i) => `
   <details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("");
 
-/* Tabs (hash routed: #leaderboard, #book, #vlogs, #challenge, #links, #faq) */
-const ROUTES = ["leaderboard", "book", "vlogs", "challenge", "links", "faq"];
+/* Tabs (hash routed: #leaderboard, #links, #faq) */
+const ROUTES = ["leaderboard", "links", "faq"];
 const routeId = () => ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "leaderboard";
 const tabs = [...document.querySelectorAll("[data-tab]")];
 function show() {
@@ -744,14 +583,6 @@ $("#copyBtn").addEventListener("click", async () => {
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const poolTotal = CONFIG.prizes.reduce((a, b) => a + b, 0);
-
-/* Scrolling banner */
-(function () {
-  const items = [...CONFIG.ticker, `Use code ${CONFIG.code} on Gamdom`, `${fmt(poolTotal)} monthly prize pool`];
-  const unit = items.map(t => `<span class="tk-item">${t}</span><span class="tk-sep" aria-hidden="true">&#9670;</span>`).join("");
-  const grp = unit.repeat(3);
-  $("#tickerTrack").innerHTML = `<div class="tk-group">${grp}</div><div class="tk-group" aria-hidden="true">${grp}</div>`;
-})();
 
 /* Cursor highlight: soft glow that trails the mouse */
 if (canHover && !reduceMotion) {
@@ -788,7 +619,7 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(entries =
 }, { threshold: .06, rootMargin: "0px 0px -4% 0px" }) : null;
 
 function armReveal(scope) {
-  scope.querySelectorAll(".stat, .pod, .table-wrap, #lbBody tr, .card, .faq details").forEach(el => {
+  scope.querySelectorAll(".stat, .pod, .row, .card, .faq details").forEach(el => {
     el.classList.add("reveal");
     el.classList.remove("in");
     if (io) io.observe(el); else el.classList.add("in");
@@ -851,103 +682,7 @@ document.querySelectorAll(".btn").forEach(b => {
   });
 });
 
-/* ============ X post carousels ============ */
-let xLoader;
-function loadX() {
-  if (window.twttr && twttr.widgets) return Promise.resolve(window.twttr);
-  if (xLoader) return xLoader;
-  xLoader = new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8";
-    const t = setTimeout(() => reject(new Error("timeout")), 12000);
-    s.onload = () => { clearTimeout(t); window.twttr && twttr.widgets ? resolve(window.twttr) : reject(new Error("no widgets")); };
-    s.onerror = () => { clearTimeout(t); reject(new Error("blocked")); };
-    document.head.appendChild(s);
-  });
-  xLoader.catch(() => { xLoader = null; });   // allow a retry later
-  return xLoader;
-}
-
-async function embedSlide(slide) {
-  if (slide.dataset.state === "loading" || slide.dataset.state === "done") return;
-  slide.dataset.state = "loading"; slide.classList.remove("failed");
-  try {
-    const tw = await loadX();
-    const el = await tw.widgets.createTweet(slide.dataset.id, slide.querySelector(".tw-holder"), { theme: "dark", dnt: true, align: "center", conversation: "none" });
-    if (!el) throw new Error("unavailable");
-    slide.dataset.state = "done"; slide.classList.add("loaded");
-  } catch (e) {
-    slide.dataset.state = "fail"; slide.classList.add("failed");
-    slide.querySelector(".ph-msg").textContent = "Couldn't load this post here";
-  }
-}
-
-function buildCarousel(root, ids, label) {
-  const handle = CONFIG.xHandle;
-  root.innerHTML = `
-    <div class="car-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${label}">
-      ${ids.map((id, i) => `
-      <article class="slide" data-id="${id}" aria-label="Post ${i + 1} of ${ids.length}">
-        <div class="tw-holder"></div>
-        <div class="ph"><span class="x" aria-hidden="true">&#120143;</span><span class="ph-msg">Loading post</span></div>
-        <a class="view" href="https://x.com/${handle}/status/${id}" target="_blank" rel="noopener">View on X &rarr;</a>
-      </article>`).join("")}
-    </div>
-    <div class="car-bar">
-      <button class="car-btn" type="button" data-dir="-1" aria-label="Previous post">&larr;</button>
-      <div class="car-dots" role="group" aria-label="Choose a post">${ids.map((_, i) => `<button class="car-dot" type="button" data-i="${i}" aria-label="Go to post ${i + 1}"></button>`).join("")}</div>
-      <button class="car-btn" type="button" data-dir="1" aria-label="Next post">&rarr;</button>
-    </div>
-    <div class="car-foot"><span>${ids.length} posts</span><a class="btn ghost" href="https://x.com/${handle}" target="_blank" rel="noopener">Follow @${handle} <i class="arr" aria-hidden="true">&rarr;</i></a></div>`;
-
-  const track = root.querySelector(".car-track");
-  const slides = [...track.children];
-  const dots = [...root.querySelectorAll(".car-dot")];
-  const prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
-  let cur = 0, want = null;   // want: the dot the visitor clicked (the last posts can't always scroll to the left edge)
-
-  const nearest = () => {
-    let best = 0, bd = Infinity;
-    slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - track.scrollLeft - slides[0].offsetLeft); if (d < bd) { bd = d; best = i; } });
-    return best;
-  };
-  const paint = () => {
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    cur = atEnd ? (want != null ? want : slides.length - 1) : nearest();
-    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === cur)));
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = atEnd;
-  };
-  const go = i => {
-    i = Math.max(0, Math.min(slides.length - 1, i)); want = i;
-    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-  let raf;
-  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
-  ["pointerdown", "wheel", "touchstart"].forEach(ev => track.addEventListener(ev, () => { want = null; }, { passive: true }));
-  prev.addEventListener("click", () => go(cur - 1));
-  next.addEventListener("click", () => go(cur + 1));
-  dots.forEach(d => d.addEventListener("click", () => go(+d.dataset.i)));
-  track.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
-  });
-  addEventListener("resize", paint);
-
-  // Only load a post when it is about to scroll into view (and the tab is open)
-  const lazy = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { embedSlide(en.target); }
-  }), { root: track, rootMargin: "0px 700px 0px 700px" }) : null;
-  slides.forEach(s => lazy ? lazy.observe(s) : embedSlide(s));
-  // a failed post gets another try when the tab is opened again
-  root.retry = () => slides.forEach(s => { if (s.dataset.state === "fail") { s.dataset.state = ""; s.querySelector(".ph-msg").textContent = "Loading post"; embedSlide(s); } });
-  paint();
-}
-buildCarousel($("#car-book"), CONFIG.bookTweets, "Book It With Rev posts");
-buildCarousel($("#car-vlogs"), CONFIG.vlogTweets, "Revs Minivlogs posts");
-buildCarousel($("#car-challenge"), CONFIG.challengeTweets, "$10K Challenge posts");
-
-/* keep the active tab visible in the swipeable mobile nav, and retry failed posts on re-open */
+/* keep the active tab visible in the swipeable mobile nav */
 (function () {
   const prev = window.onShow;
   function keepTabVisible(id, smooth) {
@@ -957,8 +692,6 @@ buildCarousel($("#car-challenge"), CONFIG.challengeTweets, "$10K Challenge posts
   window.onShow = id => {
     prev(id);
     keepTabVisible(id, true);
-    const car = ["book", "vlogs", "challenge"].includes(id) ? $("#car-" + id) : null;
-    if (car && car.retry) car.retry();
   };
   keepTabVisible(routeId(), false);
   // opening a tab link directly should start at the top (the browser's own jump to #id happens after load)
