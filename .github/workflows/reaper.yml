@@ -1,0 +1,33 @@
+name: Update Reaper leaderboard
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes, offset from the Gamdom job
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reaper
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch leaderboard from reaper.gg
+        run: node scripts/fetch-reaper.mjs
+      - name: Commit if the numbers changed
+        run: |
+          if [ -z "$(git status --porcelain -- public)" ]; then echo "No changes"; exit 0; fi
+          git config user.name "leaderboard-bot"
+          git config user.email "leaderboard-bot@users.noreply.github.com"
+          git add -- public/reaper.json public/snapshots
+          git commit -m "Update Reaper leaderboard"
+          git push || (git pull --rebase && git push)
