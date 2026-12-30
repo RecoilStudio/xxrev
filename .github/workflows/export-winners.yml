@@ -1,0 +1,32 @@
+name: Export winners (locked file)
+
+on:
+  workflow_dispatch:          # manual only
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the password-locked file
+        env:
+          GAMDOM_API_KEY: ${{ secrets.GAMDOM_API_KEY }}
+          EXPORT_PASSWORD: ${{ secrets.EXPORT_PASSWORD }}
+          OUT_FILE: ${{ runner.temp }}/winners.csv
+        run: |
+          if [ ${#EXPORT_PASSWORD} -lt 16 ]; then echo "::error::Add a secret called EXPORT_PASSWORD with at least 16 characters"; exit 1; fi
+          node scripts/export-winners.mjs
+          7z a -tzip -mem=AES256 -p"$EXPORT_PASSWORD" "$RUNNER_TEMP/winners.zip" "$OUT_FILE" > /dev/null
+          rm "$OUT_FILE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winners
+          path: ${{ runner.temp }}/winners.zip
+          retention-days: 1
