@@ -442,7 +442,7 @@ const CONFIG = {
   ],
   faq: [
     ["How do I sign up with XXREV?", "Create a new Gemblr account through the Join on Gemblr button and use code XXREV. On reaper.gg, use code xxrev."],
-    ["When do the new leaderboards start?", "The reaper.gg $1,000 race is live and runs every two weeks. The Gemblr $1,000 leaderboard is coming soon. The reaper.gg prizes are shown on its tab; the Gemblr split is TBC. Dates will be shown on their tabs."],
+    ["When do the new leaderboards start?", "The reaper.gg $1,000 race is live and runs every two weeks. The Gemblr $1,000 leaderboard is coming soon. The reaper.gg prizes are shown on its tab; Gemblr pays $250, $175, $150, $125, then $50 each for 5th to 10th. Dates will be shown on their tabs."],
     ["What happens to the Gamdom leaderboard?", "The current period runs to the end of December 31 (UTC) and is the last one shown here."],
     ["Why are usernames hidden?", "Names are partly masked to protect player privacy."],
     ["Is gambling safe?", "Gambling always carries risk and you should only play with money you can afford to lose. You must be 18 or older, set deposit limits, take breaks and stop if it stops being fun."]
@@ -472,7 +472,7 @@ const GEM_IMG = '<img class="gem-logo" data-gem alt="Gemblr">';
 [ { id: "gemblr", head: GEM_IMG + "Leaderboard", sub: "$1,000 leaderboard with code XXREV. Coming soon.", url: CONFIG.gemblrUrl, site: "Gemblr" },
   { id: "reaper", head: `<img class="reaper-logo" src="${CONFIG.reaperLogo}" alt="Reaper.gg">Leaderboard`, sub: "$1,000 leaderboard every two weeks with code xxrev. Coming soon.", url: CONFIG.reaperUrl, site: "reaper.gg" }
 ].forEach(b => {
-  const known = b.id === "reaper" ? CONFIG.reaperPrizes : null;          // Gemblr split not confirmed yet
+  const known = b.id === "reaper" ? CONFIG.reaperPrizes : CONFIG.prizes;   // Gemblr pays the same split as Gamdom
   const P = known || CONFIG.prizes.map(() => null);
   const pz = v => v === null ? "TBC" : v ? "$" + v : "\u2013";
   $("#" + b.id).innerHTML = `<h2 class="board-head">${b.head}</h2><p class="sub">${b.sub}${known ? "" : " Prize split TBC."}</p>
