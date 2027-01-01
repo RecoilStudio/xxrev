@@ -1,6 +1,6 @@
 // Fetches XXREV's Gemblr leaderboard and writes public/gemblr.json (top 10, usernames masked).
 // Run from the repo folder: node scripts/fetch-gemblr.mjs   with GEMBLR_API_KEY set. Needs Node 18 or newer.
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const KEY = (process.env.GEMBLR_API_KEY || "").trim();
 const BASE = process.env.GEMBLR_API_BASE || "https://api.gemblr.com";
@@ -37,7 +37,11 @@ async function main() {
     prizes: top.map(p => p.prizeUsd ?? 0),
     players,
   };
-  await writeFile("public/gemblr.json", JSON.stringify(data, null, 1) + "\n");
+  // Only rewrite when something changed, so an idle board doesn't make a commit every run.
+  const old = JSON.parse(await readFile("public/gemblr.json", "utf8").catch(() => "{}"));
+  const { asOf, ...before } = old;
+  if (JSON.stringify(before) === JSON.stringify(data)) return console.log("Unchanged");
+  await writeFile("public/gemblr.json", JSON.stringify({ ...data, asOf: new Date().toISOString() }, null, 1) + "\n");
   console.table(players);
 }
 main().catch(e => fail("Could not reach the API: " + (e.cause?.code || e.name)));
