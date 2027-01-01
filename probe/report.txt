@@ -18,6 +18,12 @@ Paths mentioned in the site's code:
   /users/me/live-stats/leaderboards/:periodId
   /images/rewards/race.png
   /races/${e}
+Embedded data: {"@context":"string","@type":"string","name":"string","url":"string","description":"string","logo":{"@type":"string","url":"string"},"contactPoint":{"@type":"string","contactType":"string","email":"string","availableLanguage":"string"},"sameAs":["string","x3"]}
+Embedded data: {"@context":"string","@type":"string","name":"string","url":"string","inLanguage":"string"}
+Embedded data: [{"state":"number","_errors":"number","serverRendered":"number","path":"number"},"x4477"]
+Page size: 249120
+403 https://api.gemblr.com/leaderboards/296 [no key] application/json {"message":"string","name":"string","code":"string"}
+403 https://api.gemblr.com/leaderboards/296/standings [no key] application/json {"message":"string","name":"string","code":"string"}
 404 https://api.gemblr.com/races/296 [no key] application/json {"code":"string","message":"string"}
 404 https://api.gemblr.com/api/races/296 [no key] application/json {"code":"string","message":"string"}
 404 https://api.gemblr.com/v1/races/296 [no key] application/json {"code":"string","message":"string"}
