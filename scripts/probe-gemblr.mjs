@@ -1,6 +1,6 @@
 // One-off discovery of where Gemblr race data lives. Saves URLs, status codes and field names only:
 // no values, so no usernames or keys end up in this public repo. The key is only sent to api.gemblr.com.
-import { writeFile } from "node:fs/promises";
+import { writeFile, mkdir } from "node:fs/promises";
 
 const KEY = process.env.GEMBLR_API_KEY || "";
 const ID = "296", SITE = "https://gemblr.com", API = "https://api.gemblr.com";
@@ -45,5 +45,6 @@ for (const p of paths) {
 }
 
 const report = out.join("\n").split(KEY || "\0").join("***") + "\n";
+await mkdir("probe", { recursive: true });
 await writeFile("probe/report.txt", report);
 console.log(report);
