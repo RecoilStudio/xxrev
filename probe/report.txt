@@ -1,0 +1,26 @@
+Key secret present: no
+200 https://gemblr.com/races/296 [no key] text/html
+Scripts read: 40
+Paths mentioned in the site's code:
+  /account/affiliates
+  /leaderboards
+  /races
+  /internal/casinos/:slug/affiliate-settlement-previews
+  /users/me/affiliate/earnings
+  /users/me/affiliate/earnings/claim
+  /affiliates/api/stats
+  /affiliates/api/referred-users
+  /affiliates/api/postback-deliveries
+  /users/me/leaderboards
+  /leaderboards/:id
+  /leaderboards/:id/standings
+  /users/me/live-stats/leaderboards
+  /users/me/live-stats/leaderboards/:periodId
+  /images/rewards/race.png
+  /races/${e}
+404 https://api.gemblr.com/races/296 [no key] application/json {"code":"string","message":"string"}
+404 https://api.gemblr.com/api/races/296 [no key] application/json {"code":"string","message":"string"}
+404 https://api.gemblr.com/v1/races/296 [no key] application/json {"code":"string","message":"string"}
+404 https://api.gemblr.com/race/296 [no key] application/json {"code":"string","message":"string"}
+404 https://api.gemblr.com/affiliate/races/296 [no key] application/json {"code":"string","message":"string"}
+404 https://api.gemblr.com/affiliate/leaderboard?limit=10 [no key] application/json {"code":"string","message":"string"}
