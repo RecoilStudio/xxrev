@@ -1,8 +1,6 @@
-name: Update leaderboard
+name: Update Gamdom leaderboard (retired, manual only)
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes (Gamdom refreshes its numbers about hourly)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
