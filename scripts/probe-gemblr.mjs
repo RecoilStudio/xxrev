@@ -6,7 +6,7 @@ const KEY = process.env.GEMBLR_API_KEY || "";
 const ID = "296", SITE = "https://gemblr.com", API = "https://api.gemblr.com";
 const out = [`Key secret present: ${KEY ? "yes" : "no"}`];
 
-const shape = (v, d = 0) => d > 3 ? "..." :
+const shape = (v, d = 0) => d > 6 ? "..." :
   Array.isArray(v) ? (v.length ? [shape(v[0], d + 1), `x${v.length}`] : []) :
   v && typeof v === "object" ? Object.fromEntries(Object.entries(v).slice(0, 40).map(([k, x]) => [k, shape(x, d + 1)])) :
   typeof v;
@@ -68,7 +68,9 @@ if (raw) {
     if (Array.isArray(v)) v.slice(0, 1).forEach(x => walk(x, path + "[0]"));
     else for (const [k, x] of Object.entries(v)) walk(x, path + "." + k);
   };
-  out.push("Data in the page:"); walk(un(0), "page");
+  const root = un(0);
+  out.push("Top level: " + Object.keys(root).join(", "));
+  for (const k of ["data", "state", "pinia", "_errors"]) if (root[k]) out.push(`${k}: ` + JSON.stringify(shape(root[k])).slice(0, 4000));
 } else out.push("No page data block found");
 
 const report = out.join("\n").split(KEY || "\0").join("***") + "\n";
