@@ -18,6 +18,7 @@ async function get(url, headers = {}, label = "no key") {
     const text = await r.text();
     let json; try { json = JSON.parse(text); } catch {}
     out.push(`${r.status} ${url} [${label}] ${type}${json !== undefined ? " " + JSON.stringify(shape(json)) : ""}`);
+    if (!r.ok && json?.code) out.push(`    says: ${String(json.code).slice(0, 60)} / ${String(json.message).slice(0, 160)}`);
     return { ok: r.ok, text, json };
   } catch (e) { out.push(`ERR ${url} [${label}] ${e.cause?.code || e.name}`); return { ok: false, text: "" }; }
 }
@@ -72,6 +73,8 @@ if (raw) {
   out.push("Top level: " + Object.keys(root).join(", "));
   for (const k of ["data", "state", "pinia", "_errors"]) if (root[k]) out.push(`${k}: ` + JSON.stringify(shape(root[k])).slice(0, 4000));
 } else out.push("No page data block found");
+
+for (const p of [`/leaderboards/${ID}`, `/leaderboards/${ID}/standings`]) await get(API + p);
 
 const report = out.join("\n").split(KEY || "\0").join("***") + "\n";
 await mkdir("probe", { recursive: true });
