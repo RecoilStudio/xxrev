@@ -1,0 +1,27 @@
+name: Probe Gemblr (temporary)
+
+on:
+  push:
+    branches: [gemblr-probe]
+    paths: [scripts/probe-gemblr.mjs, .github/workflows/probe-gemblr.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - env:
+          GEMBLR_API_KEY: ${{ secrets.GEMBLR_API_KEY }}
+        run: node scripts/probe-gemblr.mjs
+      - run: |
+          git config user.name "leaderboard-bot"
+          git config user.email "leaderboard-bot@users.noreply.github.com"
+          git add probe/report.txt
+          git diff --cached --quiet || { git commit -m "Probe report" && git push; }
