@@ -41,14 +41,35 @@ for (const m of page.text.matchAll(/<script[^>]*type="application\/(?:ld\+)?json
 }
 out.push(`Page size: ${page.text.length}`);
 
-// 2. Likely addresses for this race.
-const paths = [`/leaderboards/${ID}`, `/leaderboards/${ID}/standings`, `/races/${ID}`, `/api/races/${ID}`, `/v1/races/${ID}`, `/race/${ID}`, `/affiliate/races/${ID}`, `/affiliate/leaderboard?limit=10`];
-for (const p of paths) {
-  const r = await get(API + p);
-  if (r.ok && r.json !== undefined) continue;
-  if (!KEY) continue;
-  for (const [label, h] of [["x-api-key", { "x-api-key": KEY }], ["bearer", { authorization: `Bearer ${KEY}` }]]) await get(API + p, h, label);
-}
+// Unpack the page's data block (values are stored as positions in one long list) and list field names.
+const raw = page.text.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+if (raw) {
+  const a = JSON.parse(raw), seen = new Map();
+  const un = i => {
+    if (i < 0) return null;
+    if (seen.has(i)) return seen.get(i);
+    const v = a[i];
+    if (v === null || typeof v !== "object") return v;
+    if (Array.isArray(v)) {
+      if (typeof v[0] === "string") {               // tagged value, e.g. Reactive, Date, Set
+        if (v[0] === "Date") return v[1];
+        return v.length === 2 && typeof v[1] === "number" ? un(v[1]) : null;
+      }
+      const r = []; seen.set(i, r); v.forEach(x => r.push(un(x))); return r;
+    }
+    const r = {}; seen.set(i, r); for (const [k, x] of Object.entries(v)) r[k] = un(x); return r;
+  };
+  const visited = new Set();
+  const walk = (v, path) => {
+    if (!v || typeof v !== "object" || visited.has(v) || path.split(".").length > 8) return;
+    visited.add(v);
+    if (/race|standing|leaderboard|prize|entr|participant/i.test(path) && !/\[\d+\]\./.test(path.replace("[0].", "")))
+      out.push(`  ${path}: ${Array.isArray(v) ? `list of ${v.length}` : Object.keys(v).slice(0, 30).join(", ")}`);
+    if (Array.isArray(v)) v.slice(0, 1).forEach(x => walk(x, path + "[0]"));
+    else for (const [k, x] of Object.entries(v)) walk(x, path + "." + k);
+  };
+  out.push("Data in the page:"); walk(un(0), "page");
+} else out.push("No page data block found");
 
 const report = out.join("\n").split(KEY || "\0").join("***") + "\n";
 await mkdir("probe", { recursive: true });
