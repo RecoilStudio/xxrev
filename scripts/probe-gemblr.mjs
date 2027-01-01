@@ -35,8 +35,14 @@ for (const u of scripts) {
 }
 out.push(`Scripts read: ${scripts.length}`, "Paths mentioned in the site's code:", ...[...found].slice(0, 80).map(p => "  " + p));
 
+// Data embedded in the race page itself (field names only).
+for (const m of page.text.matchAll(/<script[^>]*type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) {
+  try { out.push("Embedded data: " + JSON.stringify(shape(JSON.parse(m[1])))); } catch {}
+}
+out.push(`Page size: ${page.text.length}`);
+
 // 2. Likely addresses for this race.
-const paths = [`/races/${ID}`, `/api/races/${ID}`, `/v1/races/${ID}`, `/race/${ID}`, `/affiliate/races/${ID}`, `/affiliate/leaderboard?limit=10`];
+const paths = [`/leaderboards/${ID}`, `/leaderboards/${ID}/standings`, `/races/${ID}`, `/api/races/${ID}`, `/v1/races/${ID}`, `/race/${ID}`, `/affiliate/races/${ID}`, `/affiliate/leaderboard?limit=10`];
 for (const p of paths) {
   const r = await get(API + p);
   if (r.ok && r.json !== undefined) continue;
