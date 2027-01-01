@@ -438,6 +438,39 @@ const GEM_IMG = '<img class="gem-logo" data-gem alt="Gemblr">';
 });
 document.querySelectorAll("[data-gem]").forEach(i => i.src = CONFIG.gemblrLogo);
 
+/* Gemblr board: from gemblr.json (written by scripts/fetch-gemblr.mjs). Stays "coming soon" if the file isn't there. */
+async function loadGemblr() {
+  try {
+    const r = await fetch("gemblr.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+    if (!r.ok) return;
+    const d = await r.json(), end = new Date(d.endsAt);
+    if (!d.endsAt || isNaN(end) || !Array.isArray(d.players)) return;
+    const sec = document.getElementById("gemblr");
+    const h = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+    const money = n => "$" + Math.round(n).toLocaleString("en-US");
+    const day = t => t.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+    const at = i => d.players.find(p => p.place === i + 1);
+    const prizes = CONFIG.gemblrPrizes.map((v, i) => Number(d.prizes?.[i]) || v);
+    const slots = prizes.map((_, i) => at(i));
+    sec.querySelector(".sub").textContent = `${end > Date.now() ? "Live now. Ends" : "Ended"} ${day(end)} (UTC). Wager with code ${CONFIG.gemblrCode}.`;
+    sec.querySelector(".stats").innerHTML = `<div class="stat"><small>Prize pool</small><strong class="green">${money(prizes.reduce((a, b) => a + b, 0))}</strong></div>
+      <div class="stat"><small>Ends in</small><strong id="gemblrLeft">--</strong></div>
+      <div class="stat"><small>Code</small><strong>${CONFIG.gemblrCode}</strong></div>`;
+    sec.querySelector(".podium").innerHTML = slots.slice(0, 3).map((p, i) => `<div class="pod p${i + 1}"><div class="rk" aria-hidden="true">${i + 1}</div><div class="tag">${["1st", "2nd", "3rd"][i]} place</div><div class="nm${p ? "" : " tba"}">${p ? h(p.name) : "Up for grabs"}</div>${p ? `<div class="wg"><small>Wagered</small>${money(p.wagered)}</div>` : ""}<div class="pz">${money(prizes[i])}</div></div>`).join("");
+    sec.querySelector(".rows").innerHTML = slots.slice(3).map((p, i) => `<li class="row"><span class="rank">${i + 4}</span><span class="who${p ? "" : " tba"}">${p ? h(p.name) : "Up for grabs"}</span><span class="amt">${p ? money(p.wagered) : ""}</span><span class="prize">${money(prizes[i + 3])}</span></li>`).join("");
+    const left = () => {
+      const t = Math.floor((end - Date.now()) / 1000), el = document.getElementById("gemblrLeft");
+      el.textContent = t <= 0 ? "Ended" : `${Math.floor(t / 86400)}d ${Math.floor(t % 86400 / 3600)}h ${Math.floor(t % 3600 / 60)}m ${t % 60}s`;
+    };
+    left(); setInterval(left, 1000);
+    // drop the "coming soon" wording elsewhere on the page
+    document.querySelectorAll("p").forEach(p => { p.innerHTML = p.innerHTML
+      .replace("a $1,000 Gemblr leaderboard is coming soon", "the $1,000 Gemblr leaderboard is on now")
+      .replace("The Gemblr $1,000 leaderboard is coming soon", "The Gemblr $1,000 monthly race is on its tab"); });
+    if (!sec.hidden && window.onShow) window.onShow("gemblr");
+  } catch (e) { /* keep the static board */ }
+}
+
 /* Reaper board: live from reaper.json (refreshed by a GitHub Action). Stays as above if the file can't be loaded. */
 async function loadReaper() {
   try {
@@ -611,6 +644,7 @@ document.querySelectorAll(".btn").forEach(b => {
   addEventListener("load", () => { keepTabVisible(routeId(), false); top(); setTimeout(top, 60); });
 })();
 
+loadGemblr();
 loadReaper();
 </script>
 </body>
