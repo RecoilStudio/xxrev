@@ -74,7 +74,11 @@ if (raw) {
   for (const k of ["data", "state", "pinia", "_errors"]) if (root[k]) out.push(`${k}: ` + JSON.stringify(shape(root[k])).slice(0, 4000));
 } else out.push("No page data block found");
 
-for (const p of [`/leaderboards/${ID}`, `/leaderboards/${ID}/standings`]) await get(API + p);
+for (const p of [`/leaderboards/${ID}`, `/leaderboards/${ID}/standings`]) {
+  await get(API + p);
+  if (!KEY) continue;
+  for (const [label, h] of [["x-api-key", { "x-api-key": KEY }], ["bearer", { authorization: `Bearer ${KEY}` }]]) await get(API + p, h, label);
+}
 
 const report = out.join("\n").split(KEY || "\0").join("***") + "\n";
 await mkdir("probe", { recursive: true });
