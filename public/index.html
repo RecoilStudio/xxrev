@@ -452,7 +452,7 @@ async function loadGemblr() {
     const at = i => d.players.find(p => p.place === i + 1);
     const prizes = CONFIG.gemblrPrizes.map((v, i) => Number(d.prizes?.[i]) || v);
     const slots = prizes.map((_, i) => at(i));
-    sec.querySelector(".sub").textContent = `${end > Date.now() ? "Live now. Ends" : "Ended"} ${day(end)} (UTC). Wager with code ${CONFIG.gemblrCode}.`;
+    sec.querySelector(".sub").textContent = `${end > Date.now() ? "Live now. Ends" : "Ended"} ${day(end)} (UTC). Wager with code ${CONFIG.gemblrCode}.${d.asOf ? " Standings as of " + new Date(d.asOf).toLocaleString("en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + " UTC." : ""}`;
     sec.querySelector(".stats").innerHTML = `<div class="stat"><small>Prize pool</small><strong class="green">${money(prizes.reduce((a, b) => a + b, 0))}</strong></div>
       <div class="stat"><small>Ends in</small><strong id="gemblrLeft">--</strong></div>
       <div class="stat"><small>Code</small><strong>${CONFIG.gemblrCode}</strong></div>`;
