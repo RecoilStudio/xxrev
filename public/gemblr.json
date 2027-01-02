@@ -1,12 +1,33 @@
 {
  "name": "XXREV $1,000 Monthly Race",
  "endsAt": "2027-01-28T23:00:00.000+00:00",
- "asOf": "2027-01-01T20:55:00Z",
- "prizes": [250, 175, 150, 125, 50, 50, 50, 50, 50, 50],
+ "prizes": [
+  250,
+  175,
+  150,
+  125
+ ],
  "players": [
-  { "place": 1, "name": "sy***", "wagered": 980.09623557 },
-  { "place": 2, "name": "sh***all", "wagered": 584.3317 },
-  { "place": 3, "name": "Re***ipz", "wagered": 376.9321 },
-  { "place": 4, "name": "Dt***", "wagered": 129.21103396 }
- ]
+  {
+   "place": 1,
+   "name": "sy***",
+   "wagered": 980.09623557
+  },
+  {
+   "place": 2,
+   "name": "sh***all",
+   "wagered": 584.3317
+  },
+  {
+   "place": 3,
+   "name": "Re***ipz",
+   "wagered": 376.9321
+  },
+  {
+   "place": 4,
+   "name": "Dt***",
+   "wagered": 129.21103396
+  }
+ ],
+ "asOf": "2027-01-02T00:45:37.217Z"
 }
